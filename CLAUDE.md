@@ -3,7 +3,7 @@
 iPhoneのホーム画面に追加して使う、オフライン動作のサブネット計算Webアプリ。
 GitHub Pagesで公開し、データセンター内などの圏外でも使えることが最重要要件。
 
-- 現行バージョン: **v2.12**
+- 現行バージョン: **v2.13**
 - 公開: GitHub Pages(`main` ブランチ / root)。**Publicリポジトリ**
 - ビルド工程なし。依存ライブラリなし。すべて `index.html` 1ファイルに HTML/CSS/JS を記述
 
@@ -44,7 +44,13 @@ GitHub Pagesで公開し、データセンター内などの圏外でも使え�
 - 例示は `e.g.` ではなく `ex.`。
 - ライト/ダーク両対応。色はCSS変数で管理。ダーク切り替えは全タブで共有し `localStorage` に保存。
 - タブバーは「B案」: 不透明な背景、上端の境界線と影、選択中タブは薄い青の角丸で囲み太字。
-- 各タブのスクロール末尾にバージョン表記(`Subnet Calc vX.Y`、中央寄せ)。
+- 各タブのスクロール末尾にバージョン表記(`Subnet Calc vX.Y`、中央寄せ)。タップで手動更新チェック。
+
+### Dynamic Type(文字サイズ)
+- iOSの「設定 > 画面表示と明るさ > テキストサイズ」に追従する。`html { font: -apple-system-body }` で基準サイズ(標準17px)を取得し、本文の文字サイズはすべて `rem`(17px = 1rem)で指定する。**新しく文字サイズを書くときも px ではなく rem にすること。**
+- `applyTextSize()` が基準を 14〜23px(23px = iOSの「最大」、アクセシビリティ用の特大サイズは除く)に制限する。復帰時(`visibilitychange`)に読み直す。
+- 例外として固定px: タブバーのラベル、各画面の大見出し(34px)。iOS純正アプリに合わせた。
+- 横に収める必要がある箇所は画面幅でも上限を付ける: Binaryの2進数行(`min(rem, vw計算)`)、Referenceの表(`--ref-fs`、グリッドで列を揃える)。375pt幅・23pxで、どの画面も横にはみ出さないことを確認済み。
 
 ### Calculator
 - 入力欄は `inputmode="decimal"`(テンキー)。区切りは `.` `/` 半角スペース `,` を混在可。全角数字・全角記号は半角に正規化。
@@ -66,7 +72,7 @@ GitHub Pagesで公開し、データセンター内などの圏外でも使え�
 - 8ビットのボタン(重み 128〜1)、10進・16進・内訳表示、マスク値プリセット。最後の値を `localStorage` に保存。
 
 ### Ranges(画面タイトル `IP Ranges`)
-- 一目で引ける早見表。上から Classful(A〜E: 範囲・先頭ビット・既定マスク)/ Private(RFC 1918)/ Multicast(RFC 5771 の主要ブロック)/ Well-Known Multicast(OSPF・VRRP・HSRP等)/ Special-Purpose。
+- 一目で引ける早見表。上から Private(RFC 1918)/ Classful(A〜E: 範囲・先頭ビット・既定マスク)/ Multicast(RFC 5771 の主要ブロック)/ Well-Known Multicast(OSPF・VRRP・HSRP等)/ Special-Purpose。使用頻度の高いPrivateを先頭にする(ユーザー指定)。
 - Special-Purpose は Calculator のバッジ判定と同じ `BLOCKS` / `INFO` から生成する(表を二重管理しない)。ラベルのタップで日本語解説と出典を開閉。
 - タップでコピー: CIDR、マスク、範囲(`先頭-末尾`、半角ハイフン)、個別アドレス。
 

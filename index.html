@@ -49,6 +49,10 @@
      instead of stacking another safe-area gap on top of it. */
   :root { --vh-fix: 0px; --tabbar-pad-bottom: max(8px, calc(env(safe-area-inset-bottom, 0px) - var(--vh-fix))); }
   html, body { height: 100%; margin: 0; overflow: hidden; background: var(--tabbar-bg); }
+  /* Dynamic Type: on iOS, -apple-system-body follows the system text size (17px by default).
+     Other browsers drop the invalid shorthand and keep 17px. Content fonts are in rem;
+     applyTextSize() clamps the result so the layout still fits a phone. */
+  html { font-size: 17px; font: -apple-system-body; line-height: normal; }
   * { box-sizing: border-box; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
@@ -67,95 +71,98 @@
   .theme-toggle svg { stroke: var(--text-primary); }
   .scroll { flex-grow: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 20px 32px 20px; display: flex; flex-direction: column; gap: 24px; min-height: 0; }
   .group { display: flex; flex-direction: column; gap: 8px; }
-  .caption { font-size: 13px; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.3px; padding-left: 4px; }
+  .caption { font-size: 0.765rem; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.3px; padding-left: 4px; }
   .caption-row { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
   .caption-row .caption { padding-left: 0; }
-  .helper { font-size: 12px; color: var(--text-secondary); padding-left: 16px; }
+  .helper { font-size: 0.706rem; color: var(--text-secondary); padding-left: 16px; }
   .card { background: var(--card); border-radius: 14px; overflow: hidden; }
   .copyable { cursor: pointer; }
 
   /* Calculator */
   .input-card { background: var(--card); border-radius: 14px; padding: 2px 16px; }
-  #cidr-input { width: 100%; border: none; outline: none; background: transparent; font-size: 20px; font-weight: 500; color: var(--text-primary); padding: 14px 0; font-variant-numeric: tabular-nums; }
-  .error-text { font-size: 13px; color: var(--error); padding-left: 4px; }
-  .badge { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; padding: 3px 10px; border-radius: 999px; border: none; white-space: nowrap; cursor: pointer; min-height: 22px; }
+  #cidr-input { width: 100%; border: none; outline: none; background: transparent; font-size: 1.176rem; font-weight: 500; color: var(--text-primary); padding: 14px 0; font-variant-numeric: tabular-nums; }
+  .error-text { font-size: 0.765rem; color: var(--error); padding-left: 4px; }
+  .badge { font-size: 0.647rem; font-weight: 700; letter-spacing: 0.5px; padding: 3px 10px; border-radius: 999px; border: none; white-space: nowrap; cursor: pointer; min-height: 22px; }
   .kind-private { color: var(--private-fg); background: var(--private-bg); }
   .kind-global { color: var(--global-fg); background: var(--global-bg); }
   .kind-special { color: var(--special-fg); background: var(--special-bg); }
   .info-panel { border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
-  .info-title { font-size: 13px; font-weight: 700; }
+  .info-title { font-size: 0.765rem; font-weight: 700; }
   .info-title span { font-weight: 500; }
-  .info-body { font-size: 14px; line-height: 1.5; color: var(--text-primary); }
-  .info-source { font-size: 12px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+  .info-body { font-size: 0.824rem; line-height: 1.5; color: var(--text-primary); }
+  .info-source { font-size: 0.706rem; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
   .info-source a { color: var(--accent); }
   .result-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--separator); gap: 12px; }
   .result-row:last-child { border-bottom: none; }
-  .result-label { font-size: 17px; }
-  .result-value { font-size: 17px; color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: right; }
-  .note { font-size: 13px; color: var(--warning); padding-left: 16px; }
+  .result-label { font-size: 1rem; }
+  .result-value { font-size: 1rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: right; }
+  .note { font-size: 0.765rem; color: var(--warning); padding-left: 16px; }
   .usable-card { background: var(--card); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
   .usable-range { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .usable-ip { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .usable-dash { font-size: 15px; color: var(--text-secondary); }
-  .usable-count-line { font-size: 15px; color: var(--text-secondary); }
+  .usable-ip { font-size: 1.176rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .usable-dash { font-size: 0.882rem; color: var(--text-secondary); }
+  .usable-count-line { font-size: 0.882rem; color: var(--text-secondary); }
   .usable-count-value { color: var(--text-primary); font-weight: 500; }
-  .edge-note { font-size: 13px; color: var(--warning); padding-top: 4px; border-top: 0.5px solid var(--separator); }
+  .edge-note { font-size: 0.765rem; color: var(--warning); padding-top: 4px; border-top: 0.5px solid var(--separator); }
   .bin-row { padding: 9px 16px; border-bottom: 1px solid var(--separator); display: flex; flex-direction: column; gap: 3px; }
-  .bin-label { font-size: 12px; color: var(--text-secondary); }
-  .bin-bits { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; white-space: nowrap; }
+  .bin-label { font-size: 0.706rem; color: var(--text-secondary); }
+  /* 35 monospace characters must stay on one line, so the size is also capped by the screen width. */
+  .bin-bits { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: min(0.765rem, calc((100vw - 72px) / 21.5)); white-space: nowrap; }
   .bin-net { color: var(--accent); font-weight: 600; }
   .bin-host { color: var(--text-secondary); }
-  .bin-summary { padding: 10px 16px; font-size: 13px; color: var(--text-secondary); }
+  .bin-summary { padding: 10px 16px; font-size: 0.765rem; color: var(--text-secondary); }
   .bin-summary b { font-weight: 600; }
   .bin-summary .n { color: var(--accent); }
   .bin-summary .h { color: var(--text-primary); }
 
   /* Reference */
-  .list-header-row { flex-shrink: 0; display: flex; padding: 8px 20px; gap: 8px; }
-  .col-prefix { flex: 0.85; }
-  .col-mask { flex: 1.5; }
-  .col-addr { flex: 1.3; text-align: right; }
-  .list-header-row span { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.3px; }
+  /* Three numeric columns on one line: grid keeps the mask column aligned across rows, and
+     --ref-fs caps the text size by screen width (at 375pt, /1's 128.0.0.0 + 2,147,483,648 just fits). */
+  #screen-list { --ref-fs: min(1rem, 5.6vw); --ref-prefix-w: calc(var(--ref-fs) * 3.2); }
+  .list-header-row { flex-shrink: 0; display: grid; grid-template-columns: calc(var(--ref-prefix-w) + 16px) minmax(0, 1fr) auto; padding: 8px 20px; gap: 8px; }
+  .col-addr { text-align: right; }
+  .list-header-row span { font-size: calc(var(--ref-fs) * 0.706); font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.3px; }
   .list-scroll { flex-grow: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 20px 12px 20px; min-height: 0; }
   .divider-line { height: 2px; background: var(--text-primary); }
   .class-label-row { display: flex; align-items: center; padding: 4px 16px 2px 0; background: var(--bg); gap: 8px; }
-  .class-label-row span:first-child { flex: 0.85; font-size: 11px; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.5px; white-space: nowrap; }
-  .list-row { display: flex; align-items: center; padding: 6px 16px; border-bottom: 1px solid var(--separator); gap: 8px; }
-  .list-row .col-prefix { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .list-row .col-mask { font-size: 15px; font-variant-numeric: tabular-nums; }
-  .col-addr-stack { flex: 1.3; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
-  .col-addr-stack .total { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .col-addr-stack .usable { font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-  .list-hint { font-size: 12px; color: var(--text-secondary); padding: 12px 4px 0 4px; line-height: 1.5; }
+  .class-label-row span:first-child { font-size: calc(var(--ref-fs) * 0.647); font-weight: 700; color: var(--text-secondary); letter-spacing: 0.5px; white-space: nowrap; }
+  .list-row { display: grid; grid-template-columns: var(--ref-prefix-w) minmax(0, 1fr) auto; align-items: center; padding: 6px 16px; border-bottom: 1px solid var(--separator); gap: 8px; }
+  .list-row .col-prefix { font-size: calc(var(--ref-fs) * 0.941); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .list-row .col-mask { font-size: calc(var(--ref-fs) * 0.882); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .col-addr-stack { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+  .col-addr-stack .total { font-size: calc(var(--ref-fs) * 0.882); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .col-addr-stack .usable { font-size: calc(var(--ref-fs) * 0.706); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .list-hint { font-size: 0.706rem; color: var(--text-secondary); padding: 12px 4px 0 4px; line-height: 1.5; }
 
   /* Binary */
   .octet-card { background: var(--card); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
   .bits { display: flex; gap: 6px; }
   .bit-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
-  .bit-weight { font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-  .bit-btn { width: 100%; height: 48px; border-radius: 10px; border: none; font-size: 20px; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; background: var(--off-bg); color: var(--off-fg); }
+  .bit-weight { font-size: 0.706rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .bit-btn { width: 100%; height: 48px; border-radius: 10px; border: none; font-size: 1.176rem; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; background: var(--off-bg); color: var(--off-fg); }
   .bit-btn.on { background: var(--accent); color: #FFFFFF; }
   .octet-values { border-top: 1px solid var(--separator); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
   .value-line { display: flex; align-items: baseline; justify-content: space-between; }
-  .decimal-value { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .hex-value, .hex-label { font-size: 15px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-  .sum-line { font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; padding-top: 4px; }
+  .decimal-value { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hex-value, .hex-label { font-size: 0.882rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .sum-line { font-size: 0.765rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; padding-top: 4px; }
   .presets { background: var(--card); border-radius: 14px; padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .preset { min-width: 60px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--separator); background: transparent; color: var(--text-primary); font-size: 15px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .preset { min-width: 60px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--separator); background: transparent; color: var(--text-primary); font-size: 0.882rem; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
   .preset.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
 
   /* IP Ranges */
   .rng-row { padding: 10px 16px; border-bottom: 1px solid var(--separator); display: flex; flex-direction: column; gap: 2px; }
   .rng-row:last-child { border-bottom: none; }
-  .rng-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .rng-main { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .rng-side { font-size: 13px; color: var(--text-secondary); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .rng-range { font-size: 15px; font-variant-numeric: tabular-nums; align-self: flex-start; }
-  .rng-sub { font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; line-height: 1.4; }
+  .rng-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; }
+  .rng-top > :last-child:not(:first-child) { margin-left: auto; }
+  .rng-main { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rng-side { font-size: 0.765rem; color: var(--text-secondary); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rng-range { font-size: 0.882rem; font-variant-numeric: tabular-nums; align-self: flex-start; }
+  .rng-sub { font-size: 0.706rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; line-height: 1.4; }
   .rng-row .info-panel { margin-top: 6px; }
   .rng-addr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 16px; border-bottom: 1px solid var(--separator); }
   .rng-addr:last-child { border-bottom: none; }
-  .rng-addr .rng-main { font-size: 16px; }
+  .rng-addr .rng-main { font-size: 0.941rem; }
 
   /* Tab bar + toast */
   .tabbar { flex-shrink: 0; display: flex; background: var(--tabbar-bg); border-top: 1.5px solid var(--tabbar-border); box-shadow: 0 -4px 12px var(--tabbar-shadow); padding: 6px 8px var(--tabbar-pad-bottom) 8px; position: relative; z-index: 1; }
@@ -168,10 +175,10 @@
   .tab-btn.active svg { stroke: var(--accent); }
   .tab-btn.active svg text { fill: var(--accent); }
   .tab-btn.active .tab-label { font-weight: 700; color: var(--accent); }
-  .update-banner { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabbar-pad-bottom) + 74px); width: calc(100% - 32px); max-width: 560px; background: var(--card); color: var(--text-primary); border: 1px solid var(--separator); border-radius: 14px; padding: 10px 10px 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); z-index: 9; }
-  .update-btn { flex-shrink: 0; min-height: 36px; padding: 0 16px; border-radius: 10px; border: none; background: var(--accent); color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer; }
-  .app-version { font-size: 12px; color: var(--text-secondary); text-align: center; padding: 8px 0 4px 0; cursor: pointer; }
-  .toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-pad-bottom) + 80px); transform: translateX(-50%); max-width: calc(100% - 40px); background: var(--text-primary); color: var(--bg); font-size: 14px; font-weight: 500; padding: 10px 16px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; pointer-events: none; z-index: 10; }
+  .update-banner { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabbar-pad-bottom) + 74px); width: calc(100% - 32px); max-width: 560px; background: var(--card); color: var(--text-primary); border: 1px solid var(--separator); border-radius: 14px; padding: 10px 10px 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.824rem; box-shadow: 0 4px 16px rgba(0,0,0,0.12); z-index: 9; }
+  .update-btn { flex-shrink: 0; min-height: 36px; padding: 0 16px; border-radius: 10px; border: none; background: var(--accent); color: #FFFFFF; font-size: 0.882rem; font-weight: 600; cursor: pointer; }
+  .app-version { font-size: 0.706rem; color: var(--text-secondary); text-align: center; padding: 8px 0 4px 0; cursor: pointer; }
+  .toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-pad-bottom) + 80px); transform: translateX(-50%); max-width: calc(100% - 40px); background: var(--text-primary); color: var(--bg); font-size: 0.824rem; font-weight: 500; padding: 10px 16px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; pointer-events: none; z-index: 10; }
 </style>
 </head>
 <body>
@@ -272,7 +279,7 @@
           <div class="octet-card">
             <div class="bits" id="bits"></div>
             <div class="octet-values">
-              <div class="value-line"><span style="font-size:17px;">Decimal</span><span class="decimal-value copyable" id="bin-decimal"></span></div>
+              <div class="value-line"><span style="font-size: 1rem;">Decimal</span><span class="decimal-value copyable" id="bin-decimal"></span></div>
               <div class="value-line"><span class="hex-label">Hex</span><span class="hex-value copyable" id="bin-hex"></span></div>
               <div class="sum-line" id="bin-sum"></div>
             </div>
@@ -297,14 +304,14 @@
       </div>
       <div class="scroll">
         <div class="group">
-          <div class="caption">Classful</div>
-          <div class="card" id="rng-class"></div>
-          <div class="helper">クラスは1993年のCIDR導入（RFC 1519）以降ルーティングでは使われていませんが、RIPv1など、クラス境界を前提とする動作の理解に必要です。0.0.0.0/8 と 127.0.0.0/8 はクラスAの範囲ですが特殊用途です。</div>
-        </div>
-        <div class="group">
           <div class="caption">Private (RFC 1918)</div>
           <div class="card" id="rng-private"></div>
           <div class="helper">100.64.0.0/10（CGN共用アドレス）はRFC 1918のプライベートアドレスではありません（下のSpecial-Purposeを参照）。</div>
+        </div>
+        <div class="group">
+          <div class="caption">Classful</div>
+          <div class="card" id="rng-class"></div>
+          <div class="helper">クラスは1993年のCIDR導入（RFC 1519）以降ルーティングでは使われていませんが、RIPv1など、クラス境界を前提とする動作の理解に必要です。0.0.0.0/8 と 127.0.0.0/8 はクラスAの範囲ですが特殊用途です。</div>
         </div>
         <div class="group">
           <div class="caption">Multicast (RFC 5771)</div>
@@ -356,7 +363,7 @@
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = 'v2.12';
+  var APP_VERSION = 'v2.13';
 
   // ---------- iOS standalone viewport workaround ----------
   // Measured on an iPhone home screen app (iOS 26): screen 402x874, innerHeight 812,
@@ -388,6 +395,19 @@
   window.addEventListener('resize', fixViewport);
   window.addEventListener('orientationchange', function () { setTimeout(fixViewport, 300); });
   document.querySelectorAll('.app-version').forEach(function (el) { el.textContent = 'Subnet Calc ' + APP_VERSION; });
+
+  // ---------- Dynamic Type ----------
+  // Read the system text size from -apple-system-body and clamp it: up to 23px (iOS "xxxLarge",
+  // the largest non-accessibility size) everything fits a 375pt-wide screen. Re-read on return
+  // from the background, because the inline size masks later changes made in Settings.
+  function applyTextSize() {
+    var root = document.documentElement;
+    root.style.fontSize = '';
+    var base = parseFloat(window.getComputedStyle(root).fontSize) || 17;
+    root.style.fontSize = Math.min(Math.max(base, 14), 23) + 'px';
+  }
+  applyTextSize();
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') applyTextSize(); });
 
   // ---------- Storage (best effort) ----------
   function storageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
