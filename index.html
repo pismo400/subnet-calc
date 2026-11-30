@@ -64,8 +64,10 @@
   .app { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; max-width: 600px; margin: 0 auto; background: var(--bg); }
   .screens { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .screen { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-  .status-spacer { height: calc(env(safe-area-inset-top, 0px) + 8px); flex-shrink: 0; }
-  .header-row { flex-shrink: 0; padding: 8px 20px 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+  .topbar { flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: calc(env(safe-area-inset-top, 0px) + 6px) 20px 0 20px; }
+  .mode-btn { height: 34px; padding: 0 14px 0 10px; border-radius: 17px; border: none; background: var(--card); color: var(--accent); font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .mode-btn svg { stroke: var(--accent); }
+  .header-row { flex-shrink: 0; padding: 2px 20px 12px 20px; display: flex; align-items: center; justify-content: space-between; }
   .large-title { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.4px; }
   .theme-toggle { width: 34px; height: 34px; border-radius: 17px; border: none; background: var(--card); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; padding: 0; }
   .theme-toggle svg { stroke: var(--text-primary); }
@@ -164,6 +166,65 @@
   .rng-addr:last-child { border-bottom: none; }
   .rng-addr .rng-main { font-size: 0.941rem; }
 
+  /* Wi-Fi: matrix and channel grid have fixed column counts, so --wf-fs caps their text by screen width */
+  .wf-screen { --wf-fs: min(1rem, 4.4vw); }
+  .wf-matrix { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 3.6em); font-size: calc(var(--wf-fs) * 0.882); }
+  .wf-matrix > * { padding: 9px 2px; border-bottom: 1px solid var(--separator); display: flex; align-items: center; justify-content: center; text-align: center; }
+  .wf-matrix > :nth-last-child(-n+5) { border-bottom: none; }
+  .wf-matrix .wf-mh { font-size: 0.75em; font-weight: 600; color: var(--text-secondary); padding: 8px 2px 6px 2px; }
+  .wf-mname { flex-direction: column; align-items: flex-start !important; text-align: left !important; padding-left: 16px !important; gap: 1px; }
+  .wf-mname b { font-size: 1.07em; }
+  .wf-mname span { font-size: 0.8em; color: var(--text-secondary); }
+  .wf-strike b { text-decoration: line-through; color: var(--text-secondary); }
+  .wf-ok { color: var(--private-fg); font-weight: 700; }
+  .wf-cond { color: var(--warning); font-weight: 700; }
+  .wf-no { color: var(--error); font-weight: 700; }
+  .wf-dfs { font-size: 0.85em; }
+  .wf-grid { display: grid; gap: 2px; padding: 8px; font-size: calc(var(--wf-fs) * 0.68); font-variant-numeric: tabular-nums; }
+  .wf-gh { text-align: center; font-weight: 600; color: var(--text-secondary); padding-bottom: 2px; }
+  .wf-cell, .wf-blk, .wf-band { border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; text-align: center; min-width: 0; overflow: hidden; }
+  .wf-cell { flex-direction: row; gap: 5px; background: var(--bg); }
+  .wf-cell b { font-size: 1.2em; }
+  .wf-cell span { color: var(--text-secondary); }
+  .wf-psc { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .wf-kv-ng .rng-main { text-decoration: line-through; color: var(--text-secondary); }
+  .wf-spec { display: block; width: 100%; height: auto; padding: 10px 6px 6px 6px; }
+  .wf-spec text { font-size: 10.5px; fill: var(--text-secondary); }
+  .sp-ch { fill: var(--tab-tint); stroke: var(--accent); stroke-width: 0.6; }
+  .sp-key { fill: var(--private-bg); stroke: var(--private-fg); stroke-width: 0.9; }
+  .sp-dim { fill: var(--off-bg); stroke: var(--text-secondary); stroke-width: 0.6; stroke-dasharray: 2 1.5; }
+  .sp-warn { fill: var(--global-bg); stroke: var(--global-fg); stroke-width: 0.9; }
+  .sp-other { fill: var(--special-bg); stroke: var(--special-fg); stroke-width: 0.6; }
+  .sp-ism { fill: none; stroke: var(--error); stroke-width: 0.8; stroke-dasharray: 3 2; }
+  .sp-mark { stroke: var(--error); stroke-width: 1.4; }
+  .sp-guide { stroke: var(--text-secondary); stroke-width: 0.5; stroke-dasharray: 2 2; opacity: 0.6; }
+  .sp-axis { stroke: var(--separator); stroke-width: 0.8; }
+  /* Glossary */
+  .gl-search-wrap { flex-shrink: 0; padding: 0 20px 12px 20px; }
+  .gl-search { width: 100%; height: 2.4em; border: none; border-radius: 10px; background: var(--card); color: var(--text-primary); padding: 0 12px; font-size: max(16px, 1rem); -webkit-appearance: none; appearance: none; outline: none; }
+  .gl-full { font-size: 0.765rem; font-weight: 400; color: var(--text-secondary); margin-left: 6px; }
+  .gl-cmp-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
+  .gl-cmp { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.3fr); font-size: calc(var(--wf-fs) * 0.82); }
+  .gl-cmp > * { padding: 9px 4px; border-bottom: 1px solid var(--separator); text-align: center; display: flex; align-items: center; justify-content: center; }
+  .gl-cmp > :nth-last-child(-n+4) { border-bottom: none; }
+  .gl-cmp .wf-mh { font-size: 0.8em; font-weight: 600; color: var(--text-secondary); }
+  .gl-cmp-name { justify-content: flex-start !important; text-align: left !important; padding-left: 12px !important; font-weight: 700; }
+  .gl-empty { font-size: 0.882rem; color: var(--text-secondary); text-align: center; padding: 24px 0; }
+  .wf-blk { background: var(--tab-tint); color: var(--accent); }
+  .wf-blk b { font-weight: 600; }
+  .wf-band { background: var(--private-bg); color: var(--private-fg); font-weight: 700; }
+  .wf-ng { background: repeating-linear-gradient(135deg, var(--off-bg) 0 5px, transparent 5px 10px) !important; color: var(--text-secondary) !important; text-decoration: line-through; }
+  .wf-ng b, .wf-ng span { color: var(--text-secondary) !important; }
+  .wf-band.wf-ng { text-decoration: none; color: var(--error) !important; }
+  .wf-note-row { padding: 8px 10px; border-radius: 6px; line-height: 1.4; }
+  .wf-note-row.wf-ng { text-decoration: none; }
+  .wf-tag { font-size: 0.647rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; background: var(--off-bg); color: var(--off-fg); }
+  .wf-tag.kind-private { background: var(--private-bg); color: var(--private-fg); }
+  .wf-tag.kind-global { background: var(--global-bg); color: var(--global-fg); }
+  .wf-notes, .wf-src { font-size: 0.706rem; color: var(--text-secondary); line-height: 1.5; padding: 0 4px; display: flex; flex-direction: column; gap: 4px; }
+  .wf-src a { color: var(--accent); }
+  .wf-dot { display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; margin-right: 6px; vertical-align: 0.1em; }
+
   /* Tab bar + toast */
   .tabbar { flex-shrink: 0; display: flex; background: var(--tabbar-bg); border-top: 1.5px solid var(--tabbar-border); box-shadow: 0 -4px 12px var(--tabbar-shadow); padding: 6px 8px var(--tabbar-pad-bottom) 8px; position: relative; z-index: 1; }
   .tab-btn { flex: 1; background: none; border: none; padding: 0; min-height: 50px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -183,14 +244,16 @@
 </head>
 <body>
 <div class="app">
+  <div class="topbar">
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
+    <button class="mode-btn" id="mode-btn" type="button"></button>
+  </div>
   <div class="screens">
 
     <!-- ================= Calculator ================= -->
     <section id="screen-calc" class="screen">
-      <div class="status-spacer"></div>
       <div class="header-row">
         <h1 class="large-title">Subnet Calculator</h1>
-        <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
       </div>
       <div class="scroll">
         <div class="group">
@@ -249,10 +312,8 @@
 
     <!-- ================= Reference ================= -->
     <section id="screen-list" class="screen" hidden>
-      <div class="status-spacer"></div>
       <div class="header-row">
         <h1 class="large-title">Reference</h1>
-        <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
       </div>
       <div class="list-header-row">
         <span class="col-prefix">Prefix</span>
@@ -268,10 +329,8 @@
 
     <!-- ================= Binary ================= -->
     <section id="screen-binary" class="screen" hidden>
-      <div class="status-spacer"></div>
       <div class="header-row">
         <h1 class="large-title">Binary</h1>
-        <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
       </div>
       <div class="scroll">
         <div class="group">
@@ -297,10 +356,8 @@
 
     <!-- ================= IP Ranges ================= -->
     <section id="screen-ranges" class="screen" hidden>
-      <div class="status-spacer"></div>
       <div class="header-row">
         <h1 class="large-title">IP Ranges</h1>
-        <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
       </div>
       <div class="scroll">
         <div class="group">
@@ -329,6 +386,29 @@
         <div class="app-version"></div>
       </div>
     </section>
+
+    <!-- ================= Wi-Fi (content is built by buildWifi) ================= -->
+    <section id="screen-w5" class="screen wf-screen" hidden>
+      <div class="header-row"><h1 class="large-title">5 GHz</h1></div>
+      <div class="scroll" id="w5-body"><div class="app-version"></div></div>
+    </section>
+    <section id="screen-w6" class="screen wf-screen" hidden>
+      <div class="header-row"><h1 class="large-title">6 GHz</h1></div>
+      <div class="scroll" id="w6-body"><div class="app-version"></div></div>
+    </section>
+    <section id="screen-w24" class="screen wf-screen" hidden>
+      <div class="header-row"><h1 class="large-title">2.4 GHz</h1></div>
+      <div class="scroll" id="w24-body"><div class="app-version"></div></div>
+    </section>
+    <section id="screen-gl" class="screen wf-screen" hidden>
+      <div class="header-row"><h1 class="large-title">Glossary</h1></div>
+      <div class="gl-search-wrap"><input id="gl-search" class="gl-search" type="search" name="glossary-filter" placeholder="Search (ex. MLO, 11r, DFS)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Filter terms"></div>
+      <div class="scroll" id="gl-body"><div class="gl-empty" id="gl-empty" hidden>該当する用語がありません</div><div class="app-version"></div></div>
+    </section>
+    <section id="screen-rf" class="screen wf-screen" hidden>
+      <div class="header-row"><h1 class="large-title">RF Reference</h1></div>
+      <div class="scroll" id="rf-body"><div class="app-version"></div></div>
+    </section>
   </div>
 
   <nav class="tabbar">
@@ -352,6 +432,31 @@
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
       <span class="tab-label">Ranges</span></span>
     </button>
+    <button class="tab-btn" type="button" data-tab="w5" hidden>
+      <span class="tab-inner">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2"><text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="700" font-family="-apple-system, sans-serif">5</text><rect x="3" y="4" width="18" height="16" rx="3"></rect></svg>
+      <span class="tab-label">5 GHz</span></span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="w6" hidden>
+      <span class="tab-inner">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2"><text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="700" font-family="-apple-system, sans-serif">6</text><rect x="3" y="4" width="18" height="16" rx="3"></rect></svg>
+      <span class="tab-label">6 GHz</span></span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="w24" hidden>
+      <span class="tab-inner">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2"><text x="12" y="16" text-anchor="middle" font-size="8.5" font-weight="700" font-family="-apple-system, sans-serif">2.4</text><rect x="3" y="4" width="18" height="16" rx="3"></rect></svg>
+      <span class="tab-label">2.4 GHz</span></span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="rf" hidden>
+      <span class="tab-inner">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="4" y2="16"></line><line x1="9" y1="20" x2="9" y2="12"></line><line x1="14" y1="20" x2="14" y2="8"></line><line x1="19" y1="20" x2="19" y2="4"></line></svg>
+      <span class="tab-label">RF</span></span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="gl" hidden>
+      <span class="tab-inner">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span class="tab-label">Glossary</span></span>
+    </button>
   </nav>
 </div>
 <div class="update-banner" id="update-banner" role="status" hidden>
@@ -363,7 +468,7 @@
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = 'v2.13';
+  var APP_VERSION = 'v2.14';
 
   // ---------- iOS standalone viewport workaround ----------
   // Measured on an iPhone home screen app (iOS 26): screen 402x874, innerHeight 812,
@@ -448,19 +553,40 @@
   }
 
   // ---------- Tabs ----------
-  var screens = { calc: 'screen-calc', list: 'screen-list', binary: 'screen-binary', ranges: 'screen-ranges' };
+  var screens = {
+    calc: 'screen-calc', list: 'screen-list', binary: 'screen-binary', ranges: 'screen-ranges',
+    w5: 'screen-w5', w6: 'screen-w6', w24: 'screen-w24', rf: 'screen-rf', gl: 'screen-gl'
+  };
+  var WIFI_TABS = { w5: true, w6: true, w24: true, rf: true, gl: true };
+  var WIFI_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>';
+  var SUBNET_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg>';
+  var modeBtn = document.getElementById('mode-btn');
+  var currentTab = 'calc';
+  var lastTab = { subnet: storageGet('subnetcalc.tab.subnet') || 'calc', wifi: storageGet('subnetcalc.tab.wifi') || 'w5' };
+  function modeOf(name) { return WIFI_TABS[name] ? 'wifi' : 'subnet'; }
   function showTab(name) {
     if (!screens[name]) name = 'calc';
+    var mode = modeOf(name);
+    currentTab = name;
     Object.keys(screens).forEach(function (k) { document.getElementById(screens[k]).hidden = k !== name; });
     document.querySelectorAll('.tab-btn').forEach(function (btn) {
-      var active = btn.getAttribute('data-tab') === name;
+      var tab = btn.getAttribute('data-tab');
+      var active = tab === name;
+      btn.hidden = modeOf(tab) !== mode;
       btn.classList.toggle('active', active);
       if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
     });
+    modeBtn.innerHTML = mode === 'wifi' ? SUBNET_ICON + '<span>Subnet</span>' : WIFI_ICON + '<span>Wi-Fi</span>';
+    modeBtn.setAttribute('aria-label', mode === 'wifi' ? 'Switch to subnet tools' : 'Switch to Wi-Fi reference');
+    lastTab[mode] = name;
     storageSet('subnetcalc.activeTab', name);
+    storageSet('subnetcalc.tab.' + mode, name);
   }
   document.querySelectorAll('.tab-btn').forEach(function (btn) {
     btn.addEventListener('click', function () { showTab(btn.getAttribute('data-tab')); });
+  });
+  modeBtn.addEventListener('click', function () {
+    showTab(lastTab[modeOf(currentTab) === 'wifi' ? 'subnet' : 'wifi']);
   });
   showTab(storageGet('subnetcalc.activeTab') || 'calc');
 
@@ -851,6 +977,509 @@
         });
         spBox.appendChild(r);
       });
+  })();
+
+  // ---------- Wi-Fi reference ----------
+  // Japanese rules checked on 2026-11-30 against the MIC pages and 無線設備規則 第49条の20 (e-Gov) in SRC;
+  // US band names against FCC 14-30 / FCC 20-51 / 47 CFR 15.403; vendor values against the vendors' own pages.
+  // When the law changes, update the data below and WIFI_CHECKED together.
+  (function buildWifi() {
+    var WIFI_CHECKED = '2026年11月30日';
+    var SRC = {
+      mic: ['総務省 無線LAN等の技術基準', 'https://www.tele.soumu.go.jp/j/adm/system/ml/wlan/index.htm'],
+      micOut: ['総務省 無線LANの屋外利用／上空利用', 'https://www.tele.soumu.go.jp/j/sys/others/wlan_outdoor/index.htm'],
+      reg: ['無線設備規則 第49条の20（e-Gov）', 'https://laws.e-gov.go.jp/law/325M50080000018'],
+      fcc1430: ['FCC 14-30（2014年、5GHz帯 U-NII）', 'https://docs.fcc.gov/public/attachments/FCC-14-30A1.pdf'],
+      fcc2051: ['FCC 20-51（2020年、6GHz帯）', 'https://docs.fcc.gov/public/attachments/FCC-20-51A1.pdf'],
+      cfr: ['47 CFR 15.403（米国 U-NII の周波数帯）', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-E/section-15.403'],
+      arubaCli: ['HPE Aruba: AOS-8 CLI rf dot11a-radio-profile', 'https://arubanetworking.hpe.com/techdocs/CLI-Bank/Content/aos8/rf-11a-rad-pro.htm'],
+      arubaRf: ['HPE Aruba: Campus VSG – RF Design', 'https://arubanetworking.hpe.com/techdocs/VSG/docs/010-campus-design/esp-campus-design-047-rf-design/'],
+      merakiRrm: ['Cisco Meraki: RRM（Auto RF）', 'https://documentation.meraki.com/Wireless/Operate_and_Maintain/User_Guides/Monitoring_and_Reporting/Auto_RF:__Wi-Fi_Channel_and_Power_Management'],
+      merakiVoip: ['Cisco Meraki: Wireless VoIP QoS Best Practices', 'https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Best_Practice_Design_-_MR_Wireless/Wireless_VoIP_QoS_Best_Practices'],
+      snr: ['Cisco Meraki: SNR and Wireless Signal Strength', 'https://documentation.meraki.com/MR/WiFi_Basics_and_Best_Practices/Signal-to-Noise_Ratio_(SNR)_and_Wireless_Signal_Strength'],
+      vowlan: ['Cisco: Site Survey and RF Design Validation（2015年3月更新）', 'https://www.cisco.com/en/US/docs/wireless/technology/vowlan/troubleshooting/8_Site_Survey_RF_Design_Valid.html'],
+      rssi: ['MetaGeek（Oscium）: Understanding RSSI（2025年8月更新）', 'https://www.oscium.com/training/understanding-rssi/'],
+      yamaha: ['ヤマハ: 無線端末がつながらない（2024年5月更新）', 'https://network.yamaha.com/setting/wireless_lan/ts_wireless/trouble_shooting-wlan_not_connect_wlx313-2'],
+      tplink: ['TP-Link: Wi-Fiが見つからない or 接続できない場合は？', 'https://www.tp-link.com/jp/support/faq/2253/'],
+      bt: ['Bluetooth SIG: Technology Overview', 'https://www.bluetooth.com/learn-about-bluetooth/tech-overview/'],
+      micTokai: ['総務省 東海総合通信局: 電磁障害', 'https://www.soumu.go.jp/soutsu/tokai/denpa/denzi_syougai/index.html'],
+      micIsm: ['総務省 補足説明資料（2.4GHz帯・5GHz帯の使用状況）', 'https://www.soumu.go.jp/main_content/000290771.pdf'],
+      merakiW7: ['Cisco Meraki: Wi-Fi 7 (802.11be) Technical Guide', 'https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Wi-Fi_7_(802.11be)_Technical_Guide'],
+      merakiW6: ['Cisco Meraki: Wi-Fi 6 (802.11ax) Technical Guide', 'https://documentation.meraki.com/MR/WiFi_Basics_and_Best_Practices/Wi-Fi_6_(802.11ax)_Technical_Guide'],
+      merakiK: ['Cisco Meraki: 802.11k and 802.11r Overview', 'https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/802.11k_and_802.11r_Overview'],
+      merakiRoam: ['Cisco Meraki: Roaming Technologies', 'https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Roaming_Technologies'],
+      merakiBand: ['Cisco Meraki: Band Steering', 'https://documentation.meraki.com/MR/Radio_Settings/Band_Steering_Overview'],
+      merakiWpa3: ['Cisco Meraki: WPA3 Encryption and Configuration Guide', 'https://documentation.meraki.com/MR/Encryption_and_Authentication/WPA3_Encryption_and_Configuration_Guide'],
+      merakiMesh: ['Cisco Meraki: ワイヤレス メッシュ ネットワーキング', 'https://documentation.meraki.com/Wireless/Translated_Documents/%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%AC%E3%82%B9_%E3%83%A1%E3%83%83%E3%82%B7%E3%83%A5_%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0'],
+      ciscoGloss: ['Cisco: Wireless Access Points Glossary of Terms', 'https://www.cisco.com/c/en/us/support/docs/smb/wireless/cisco-small-business-100-series-wireless-access-points/smb5169-wireless-access-points-glossary-of-terms.html'],
+      ciscoWds: ['Cisco Community: Wireless Domain Services', 'https://community.cisco.com/t5/networking-knowledge-base/wireless-domain-services-authenticating-infrastructure-devices/ta-p/3121088'],
+      logiBolt: ['Logitech: Logi Bolt white paper', 'https://www.logitech.com/content/dam/logitech/en/business/pdf/logi-bolt-white-paper.pdf'],
+      logiBoltC: ['Logitech: Logi Bolt USB-C receiver white paper', 'https://www.logitech.com/content/dam/logitech/en/business/pdf/logi-bolt-usb-c-receiver-whitepaper.pdf'],
+      rfc2865: ['RFC 2865（RADIUS）', 'https://www.rfc-editor.org/rfc/rfc2865.html'],
+      rfc2866: ['RFC 2866（RADIUS Accounting）', 'https://www.rfc-editor.org/rfc/rfc2866.html'],
+      rfc5176: ['RFC 5176（CoA / Disconnect）', 'https://www.rfc-editor.org/rfc/rfc5176.html'],
+      rfc3580: ['RFC 3580（802.1X RADIUS Usage）', 'https://www.rfc-editor.org/rfc/rfc3580.html'],
+      rfc3748: ['RFC 3748（EAP）', 'https://www.rfc-editor.org/rfc/rfc3748.html'],
+      rfc5216: ['RFC 5216（EAP-TLS）', 'https://www.rfc-editor.org/rfc/rfc5216.html'],
+      rfc5281: ['RFC 5281（EAP-TTLS）', 'https://www.rfc-editor.org/rfc/rfc5281.html'],
+      msEap: ['Microsoft Learn: EAP for network access in Windows', 'https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access'],
+      msPeap: ['Microsoft Learn: Deploy Password-Based 802.1X Wireless Access', 'https://learn.microsoft.com/en-us/windows-server/networking/core-network-guide/cncg/wireless/a-deploy-8021x-wireless-access'],
+      ciscoMab: ['Cisco: MAC Authentication Bypass Deployment Guide', 'https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Security/TrustSec_1-99/MAB/MAB_Dep_Guide.html']
+    };
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+    function add(id, node) { var b = document.getElementById(id); b.insertBefore(node, b.querySelector('.app-version')); }
+    function group(caption, card, notes) {
+      var g = el('div', 'group');
+      g.appendChild(el('div', 'caption', caption));
+      if (card) g.appendChild(card);
+      if (notes && notes.length) {
+        var n = el('div', 'wf-notes');
+        notes.forEach(function (t) { n.appendChild(el('div', '', t)); });
+        g.appendChild(n);
+      }
+      return g;
+    }
+    function sources(keys, legal) {
+      var s = el('div', 'wf-src');
+      if (legal) s.appendChild(el('div', '', '日本の制度は' + WIFI_CHECKED + '時点で、総務省・e-Govの一次資料により確認しています。'));
+      var line = el('div', '', '出典: ');
+      keys.forEach(function (k, i) {
+        var a = el('a', '', SRC[k][0]);
+        a.href = SRC[k][1]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        line.appendChild(a);
+        if (i < keys.length - 1) line.appendChild(document.createTextNode(' ／ '));
+      });
+      s.appendChild(line);
+      return s;
+    }
+
+    var MARK = { o: ['○', 'wf-ok', '可'], c: ['△', 'wf-cond', '条件付きで可'], x: ['×', 'wf-no', '不可'] };
+    function matrix(rows) {
+      var m = el('div', 'card wf-matrix');
+      ['', 'Indoor', 'Outdoor', 'Airborne', 'DFS'].forEach(function (h) { m.appendChild(el('div', 'wf-mh', h)); });
+      rows.forEach(function (r) {
+        var name = el('div', 'wf-mname' + (r.ng ? ' wf-strike' : ''));
+        name.appendChild(el('b', '', r.name));
+        name.appendChild(el('span', '', r.sub));
+        m.appendChild(name);
+        [r.indoor, r.outdoor, r.air].forEach(function (k) {
+          var c = el('div', MARK[k][1], MARK[k][0]);
+          c.setAttribute('aria-label', MARK[k][2]);
+          m.appendChild(c);
+        });
+        m.appendChild(el('div', 'wf-dfs' + (r.dfs === '不要' ? ' wf-ok' : r.dfs === '必要' ? ' wf-cond' : ''), r.dfs));
+      });
+      return m;
+    }
+
+    // Vertical channel map: one row per 20MHz channel, bonded channels drawn as blocks spanning rows.
+    // rows: {ch, mhz, ng, warn} | {gap: true} | {note, ng}; bands: [label, firstCh, lastCh, ng];
+    // cols: [{head, blocks: [[firstCh, lastCh, centerCh, ng]]}]
+    function channelGrid(cfg) {
+      var g = el('div', 'card wf-grid');
+      var c0 = cfg.bands ? 2 : 1;
+      g.style.gridTemplateColumns = (cfg.bands ? 'calc(var(--wf-fs) * 2.4) ' : '') + 'calc(var(--wf-fs) * 4.6)' +
+        cfg.cols.map(function () { return ' minmax(0, 1fr)'; }).join('');
+      var tpl = ['auto'], rowOf = {};
+      cfg.rows.forEach(function (r, i) {
+        tpl.push(r.gap ? '6px' : r.note ? 'auto' : 'calc(var(--wf-fs) * 1.55)');
+        if (r.ch !== undefined) rowOf[r.ch] = i + 2;
+      });
+      g.style.gridTemplateRows = tpl.join(' ');
+      function place(node, col, r1, r2) {
+        node.style.gridColumn = String(col);
+        node.style.gridRow = r1 + ' / ' + (r2 + 1);
+        g.appendChild(node);
+      }
+      if (cfg.bands) place(el('div', 'wf-gh', 'Band'), 1, 1, 1);
+      place(el('div', 'wf-gh', '20'), c0, 1, 1);
+      cfg.cols.forEach(function (c, i) { place(el('div', 'wf-gh', c.head), c0 + 1 + i, 1, 1); });
+      (cfg.bands || []).forEach(function (b) {
+        place(el('div', 'wf-band' + (b[3] ? ' wf-ng' : ''), b[0] + (b[3] ? ' NG' : '')), 1, rowOf[b[1]], rowOf[b[2]]);
+      });
+      cfg.rows.forEach(function (r, i) {
+        if (r.note) {
+          var n = el('div', 'wf-note-row' + (r.ng ? ' wf-ng' : ''), r.note);
+          n.style.gridColumn = '1 / -1'; n.style.gridRow = String(i + 2);
+          g.appendChild(n);
+          return;
+        }
+        if (r.gap) return;
+        var cell = el('div', 'wf-cell' + (r.ng ? ' wf-ng' : '') + (r.warn ? ' wf-warn' : '') + (r.psc ? ' wf-psc' : ''));
+        cell.appendChild(el('b', '', String(r.ch)));
+        cell.appendChild(el('span', '', String(r.mhz)));
+        cell.setAttribute('aria-label', 'Channel ' + r.ch + ', ' + r.mhz + ' MHz' + (r.psc ? ', PSC' : '') + (r.ng ? ', not allowed in Japan' : ''));
+        place(cell, c0, rowOf[r.ch], rowOf[r.ch]);
+      });
+      cfg.cols.forEach(function (c, ci) {
+        c.blocks.forEach(function (b) {
+          var blk = el('div', 'wf-blk' + (b[3] ? ' wf-ng' : ''));
+          blk.appendChild(el('b', '', b[0] + '–' + b[1]));
+          blk.appendChild(el('span', '', '(' + b[2] + ')'));
+          blk.setAttribute('aria-label', c.head + ' MHz: channels ' + b[0] + ' to ' + b[1] + ', center ' + b[2] + (b[3] ? ', not allowed in Japan' : ''));
+          place(blk, c0 + 1 + ci, rowOf[b[0]], rowOf[b[1]]);
+        });
+      });
+      return g;
+    }
+    function span(from, to, ng) {
+      var out = [];
+      for (var ch = from; ch <= to; ch += 4) out.push({ ch: ch, mhz: 5000 + 5 * ch, ng: ng });
+      return out;
+    }
+
+    // ----- 5 GHz -----
+    add('w5-body', group('Where to Use (Japan)', matrix([
+      { name: 'W52', sub: 'ch36–48 · 5150–5250 MHz', indoor: 'o', outdoor: 'c', air: 'c', dfs: '不要' },
+      { name: 'W53', sub: 'ch52–64 · 5250–5350 MHz', indoor: 'o', outdoor: 'x', air: 'x', dfs: '必要' },
+      { name: 'W56', sub: 'ch100–144 · 5470–5730 MHz', indoor: 'o', outdoor: 'o', air: 'x', dfs: '必要' },
+      { name: 'W58', sub: 'ch149–165 · 日本では割当てなし', indoor: 'x', outdoor: 'x', air: 'x', dfs: '—', ng: true }
+    ]), [
+      '△ W52の屋外：5.2GHz帯高出力データ通信システム（事前に「登録局」の手続きが必要）の専用AP・中継器と、それに接続する端末に限り、告示で定める開設区域内で利用可。モバイルルーター・テザリングは屋外不可。',
+      '△ W52の上空：2025年4月から、登録局の手続き・運用調整・開設区域内を条件に利用可。',
+      '自動車内は「屋外」扱い（W52は自動車内専用の機器なら可）。列車・船舶・航空機内は「屋内」扱い。',
+      'DFS：W53・W56のAPは運用開始前に60秒間レーダーがないことを確認し、運用中もレーダーを検知したら停止またはチャネル変更する。',
+      '空中線電力：W52・W53は200mW、W56は200mW（e.i.r.p. 1W）。'
+    ]));
+    add('w5-body', group('Channels & Bonding', channelGrid({
+      rows: span(36, 64).concat([{ gap: true }], span(100, 144), [{ gap: true }], span(149, 165, true)),
+      bands: [['W52', 36, 48], ['W53', 52, 64], ['W56', 100, 144], ['W58', 149, 165, true]],
+      cols: [
+        { head: '40', blocks: [[36, 40, 38], [44, 48, 46], [52, 56, 54], [60, 64, 62], [100, 104, 102], [108, 112, 110], [116, 120, 118],
+          [124, 128, 126], [132, 136, 134], [140, 144, 142], [149, 153, 151, true], [157, 161, 159, true]] },
+        { head: '80', blocks: [[36, 48, 42], [52, 64, 58], [100, 112, 106], [116, 128, 122], [132, 144, 138], [149, 161, 155, true]] },
+        { head: '160', blocks: [[36, 64, 50], [100, 128, 114]] }
+      ]
+    }), [
+      '各ブロックは「使用する20MHzチャネルの範囲（中心チャネル）」。',
+      '160MHz（36–64）はW52とW53にまたがるため、W53部分を含みDFSの対象。',
+      '144chは2019年7月の改正で追加。それ以前に認証された機器は144ch（140–144の40MHz、132–144の80MHz）に対応していないことがある。',
+      '80+80MHzは、42または58と106・122・138の組み合わせ、または106と138の組み合わせのみ。',
+      'W58（149ch以降）は米国などでは使えるが、日本では無線LANに割り当てられていない。'
+    ]));
+    add('w5-body', sources(['mic', 'micOut', 'reg'], true));
+    add('w5-body', group('JP ⇔ US Naming', kvRows([
+      { value: 'W52 = U-NII-1', label: 'ch36–48', desc: '5150–5250 MHz（日米同じ範囲）' },
+      { value: 'W53 = U-NII-2A', label: 'ch52–64', desc: '5250–5350 MHz（日米同じ範囲）' },
+      { value: 'W56 ≒ U-NII-2C', label: 'ch100–144', desc: '日本は5470–5730 MHz、米国のU-NII-2Cは5470–5725 MHz。ch144（5710–5730 MHz）は米国ではU-NII-2CとU-NII-3にまたがる' },
+      { value: 'W58 = U-NII-3', label: 'ch149–165', desc: '5725–5850 MHz。米国では使えるが、日本では割当てなし', ng: true }
+    ]), [
+      'W52・W53・W56は日本の表示名（JEITA・ARIBの規定）。U-NIIは米国FCCの区分名で、英語の資料ではこちらで書かれる。',
+      '5350–5470 MHz（米国でいうU-NII-2B）は、日米とも無線LANの割当てなし。',
+      '米国ではさらに5850–5895 MHz（U-NII-4）も使える。日本では使えない。'
+    ]));
+    add('w5-body', sources(['mic', 'fcc1430', 'fcc2051', 'cfr']));
+    add('w5-body', group('Vendor Notes', kvRows([
+      { value: '36+ / 40-', label: 'Aruba AOS-8', desc: '40/80MHzモードのチャネル指定。「36+」はプライマリ36・セカンダリ40、「40-」はプライマリ40・セカンダリ36。20MHzの端末はプライマリだけを使う' },
+      { value: '20–80 MHz', label: 'Aruba 推奨幅', desc: '5GHzは20–80MHzでAirMatchに最適化させ、DFSチャネルは可能な限り使う（Campus VSG）' }
+    ])));
+    add('w5-body', sources(['arubaCli', 'arubaRf']));
+
+    // ----- 6 GHz -----
+    var rows6 = [];
+    for (var c6 = 1; c6 <= 93; c6 += 4) rows6.push({ ch: c6, mhz: 5950 + 5 * c6, psc: (c6 - 5) % 16 === 0 });
+    rows6.push({ gap: true }, { note: 'ch97–233（6425–7125 MHz）は日本では未割当て（米国などでは利用可）', ng: true });
+    function blocks6(step, n) {
+      var out = [];
+      for (var k = 0; k < n; k++) { var a = 1 + step * k, b = a + step - 4; out.push([a, b, (a + b) / 2]); }
+      return out;
+    }
+    add('w6-body', group('Where to Use (Japan)', matrix([
+      { name: 'LPI', sub: 'e.i.r.p. 200mW · 5925–6425 MHz', indoor: 'o', outdoor: 'x', air: 'x', dfs: '不要' },
+      { name: 'VLP', sub: 'e.i.r.p. 25mW · 5925–6425 MHz', indoor: 'o', outdoor: 'o', air: 'x', dfs: '不要' }
+    ]), [
+      'LPI（Low Power Indoor）は屋内専用。屋内には列車・船舶・航空機内を含み、自動車内は含まない。',
+      'VLP（Very Low Power）は屋外でも使えるが、上空は不可。',
+      'LPI端末同士の通信（子局間通信）は、LPI親局の信号が-95 dBm/MHz以上のときに限り可（4秒に1回以上確認）。',
+      '6GHz帯は2022年9月2日から利用可。320MHz幅（Wi-Fi 7）は2023年12月22日の改正から。'
+    ]));
+    add('w6-body', group('Channels & Bonding', channelGrid({
+      rows: rows6,
+      cols: [
+        { head: '40', blocks: blocks6(8, 12) },
+        { head: '80', blocks: blocks6(16, 6) },
+        { head: '160', blocks: blocks6(32, 3) },
+        { head: '320-1', blocks: [[1, 61, 31]] },
+        { head: '320-2', blocks: [[33, 93, 63]] }
+      ]
+    }), [
+      '各ブロックは「使用する20MHzチャネルの範囲（中心チャネル）」。',
+      '320MHzは2通り（中心31：1–61、中心63：33–93）で、互いに重なる。',
+      '20MHzはch1–93の24チャネル（5955–6415 MHz）。',
+      '青枠はPSC（Preferred Scanning Channel：5・21・37・53・69・85）。6GHzで端末が優先してスキャンするチャネルで、80MHz以上ではプライマリをPSCに合わせるのが基本。'
+    ]));
+    add('w6-body', sources(['mic', 'micOut', 'reg'], true));
+    add('w6-body', group('JP ⇔ US Naming', kvRows([
+      { value: 'U-NII-5', label: 'ch1–93', desc: '5925–6425 MHz。日本の6GHz帯はこの範囲だけ。チャネル数（20MHzで24）は欧州と同じ' },
+      { value: 'U-NII-6〜8', label: 'ch97–233', desc: '6425–7125 MHz。米国では使えるが、日本では未割当て。米国は合計で20MHz 59チャネル', ng: true }
+    ])));
+    add('w6-body', sources(['fcc2051', 'arubaRf']));
+    add('w6-body', group('Vendor Notes', kvRows([
+      { value: 'PSC', label: 'Aruba', desc: '80/160MHzでは、ビーコンを送るプライマリ20MHzが可能な限りPSCに揃う。チャネル幅は現場次第（Centralの既定は最小80・最大160MHz）' },
+      { value: 'PSC', label: 'Meraki', desc: '80MHz以上ではPSC寄りに自動割当て。PSCを強制する割当てモードも選べる（特に6GHz専用SSIDの発見が速く確実になる）' }
+    ])));
+    add('w6-body', sources(['arubaRf', 'merakiRrm']));
+
+    // ----- 2.4 GHz -----
+    var list24 = el('div', 'card');
+    for (var c24 = 1; c24 <= 14; c24++) {
+      var row = el('div', 'rng-addr');
+      var left = el('span', 'rng-main', String(c24) + '  ');
+      left.appendChild(el('span', 'rng-side', (c24 === 14 ? 2484 : 2407 + 5 * c24) + ' MHz'));
+      row.appendChild(left);
+      if (c24 === 1 || c24 === 6 || c24 === 11) row.appendChild(el('span', 'wf-tag kind-private', 'Non-overlap ex.'));
+      else if (c24 === 12 || c24 === 13) row.appendChild(el('span', 'wf-tag', '一部端末で非対応'));
+      else if (c24 === 14) row.appendChild(el('span', 'wf-tag kind-global', '11b only'));
+      list24.appendChild(row);
+    }
+    add('w24-body', group('Where to Use (Japan)', matrix([
+      { name: 'ch1–13', sub: '2400–2483.5 MHz', indoor: 'o', outdoor: 'o', air: 'o', dfs: '不要' },
+      { name: 'ch14', sub: '2471–2497 MHz · 11bのみ', indoor: 'o', outdoor: 'o', air: 'o', dfs: '不要' }
+    ]), ['2.4GHz帯は屋内・屋外・上空とも使用可。']));
+    add('w24-body', group('Channel Overlap', spectrum24(), [
+      '各チャネルを中心周波数±10 MHz（20 MHz幅）の帯で表示。チャネル間隔は5 MHzなので、隣のチャネルとは大きく重なる。',
+      '緑：重ならない組み合わせの例（1・6・11）。点線：一部端末で非対応（12・13）。オレンジ：11bのみ（14）。',
+      '下段はBluetooth（Classic・LE）とISM帯（電子レンジなど）。点線の縦線は2483.5 MHz（1〜13chの上端）と2497 MHz（14chの上端）。'
+    ]));
+    add('w24-body', group('Channels', list24, [
+      'ch14（2484 MHz）は日本専用帯域。直接拡散・周波数ホッピングのみでOFDMは不可のため、11g/n/ax/beでは使えない（実質11b専用）。',
+      '他と重ならないチャネルは3つ（例：1・6・11）。40MHz幅も可能だが、重ならないのは1つだけ。',
+      '12・13chは日本では使えるが、端末によっては使えないものがある（ヤマハ）。米国の2.4GHzは1〜11ch（TP-Link）なので、米国向け仕様の端末では12・13chのAPが見えないことがある。特定の端末だけつながらないときは、APのチャネル設定を確認する（ヤマハ）。',
+      'Arubaの推奨チャネル幅は2.4GHzでは20MHz（Campus VSG）。'
+    ]));
+    add('w24-body', sources(['mic', 'reg'], true));
+    add('w24-body', sources(['yamaha', 'tplink', 'arubaRf']));
+    add('w24-body', group('Other 2.4 GHz Users', kvRows([
+      { value: 'Bluetooth Classic', label: '2402–2480 MHz', desc: '1 MHz間隔の79チャネル（BR/EDR）' },
+      { value: 'Bluetooth LE', label: '2402–2480 MHz', desc: '2 MHz間隔の40チャネル（アドバタイズ用3・データ用37）' },
+      { value: '無線マウス・キーボード', label: 'USBレシーバー', desc: 'Wi-Fiとは別の無線方式で、同じ2.4GHz帯を使う。例：LogitechのLogi BoltはBluetooth LEをベースにした独自プロトコルで、周波数ホッピングを行う。Wi-Fiの設定によっては、同じ帯域の機器すべてに干渉が出ることがある' },
+      { value: '電子レンジなど', label: 'ISM 2400–2500 MHz', desc: '2.4–2.5 GHzはISM（産業科学医療用）帯で、中心は2.45 GHz。電子レンジは2.4GHz帯に非常に大きなノイズを出し、使用中は無線LANが不安定になることがある' }
+    ]), [
+      'ISM帯で運用する無線局は、ISM機器からの干渉を許容しなければならない。',
+      'Bluetoothのキーボードやマウスも、無線LANの近くで使うと無線LANの速度が低下することがある。改善にはチャネル変更を試す（東海総合通信局）。',
+      'USBレシーバー式のマウス・キーボードが不安定なとき（Logitechの推奨）：可能ならWi-Fiを5GHzにする（5GHzはLogi Boltと干渉しない）。2.4GHzのままなら、ルーターの出力を下げる・ビームフォーミングを無効にする・スマホのテザリングなどのホットスポットを止める・PCとAPを近づける。',
+      'レシーバーはPCに直挿しが基本。安価なドッキングステーションやハブは干渉対策が弱いことがあり、タワーPCの背面や大型モニター裏では見通しが悪くなる（Logitech）。'
+    ]));
+    add('w24-body', sources(['bt', 'micTokai', 'micIsm', 'logiBolt', 'logiBoltC']));
+
+    // Frequency-axis view of the 2.4 GHz band. All content is static, so it is built as one SVG string.
+    function spectrum24() {
+      var W = 340, L = 42, R = 10, F0 = 2397, F1 = 2503, ROW = 16, BAR = 12;
+      function x(f) { return (L + (f - F0) / (F1 - F0) * (W - L - R)).toFixed(1); }
+      var rows = [];
+      for (var ch = 1; ch <= 14; ch++) {
+        var c = ch === 14 ? 2484 : 2407 + 5 * ch;
+        rows.push({ label: 'ch' + ch, a: c - 10, b: c + 10,
+          cls: ch === 14 ? 'sp-warn' : ch >= 12 ? 'sp-dim' : (ch === 1 || ch === 6 || ch === 11) ? 'sp-key' : 'sp-ch' });
+      }
+      rows.push({ gap: true },
+        { label: 'BT', a: 2402, b: 2480, cls: 'sp-other' },
+        { label: 'BLE', a: 2402, b: 2480, cls: 'sp-other' },
+        { label: 'ISM', a: 2400, b: 2500, cls: 'sp-ism', mark: 2450 });
+      var y = 4, body = '';
+      rows.forEach(function (r) {
+        if (r.gap) { y += 8; return; }
+        body += '<text x="' + (L - 4) + '" y="' + (y + BAR - 2) + '" text-anchor="end">' + r.label + '</text>' +
+          '<rect class="' + r.cls + '" x="' + x(r.a) + '" y="' + y + '" width="' + (x(r.b) - x(r.a)).toFixed(1) + '" height="' + BAR + '" rx="2"></rect>';
+        if (r.mark) body += '<line class="sp-mark" x1="' + x(r.mark) + '" x2="' + x(r.mark) + '" y1="' + (y - 2) + '" y2="' + (y + BAR + 2) + '"></line>' +
+          '<text x="' + (+x(r.mark) + 3) + '" y="' + (y + BAR - 2) + '">2450 電子レンジ</text>';
+        y += ROW;
+      });
+      var guides = '';
+      [2400, 2483.5, 2497].forEach(function (f) {
+        guides += '<line class="sp-guide" x1="' + x(f) + '" x2="' + x(f) + '" y1="0" y2="' + y + '"></line>';
+      });
+      var axis = '<line class="sp-axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + (y + 2) + '" y2="' + (y + 2) + '"></line>';
+      for (var f = 2400; f <= 2500; f += 20) {
+        axis += '<text x="' + x(f) + '" y="' + (y + 15) + '" text-anchor="middle">' + f + '</text>';
+      }
+      var card = el('div', 'card');
+      card.innerHTML = '<svg class="wf-spec" viewBox="0 0 ' + W + ' ' + (y + 20) + '" role="img" aria-label="2.4 GHz channel overlap chart">' +
+        guides + body + axis + '</svg>';
+      return card;
+    }
+
+    // ----- RF Reference -----
+    function kvRows(items) {
+      var card = el('div', 'card');
+      items.forEach(function (it) {
+        var r = el('div', 'rng-row' + (it.ng ? ' wf-kv-ng' : ''));
+        var top = el('div', 'rng-top');
+        var main = el('span', 'rng-main');
+        if (it.color) { var dot = el('span', 'wf-dot'); dot.style.background = 'var(' + it.color + ')'; main.appendChild(dot); }
+        main.appendChild(document.createTextNode(it.value));
+        top.appendChild(main);
+        if (it.label) top.appendChild(el('span', 'rng-side', it.label));
+        r.appendChild(top);
+        if (it.desc) r.appendChild(el('span', 'rng-sub', it.desc));
+        card.appendChild(r);
+      });
+      return card;
+    }
+    add('rf-body', group('Aruba (Campus VSG)', kvRows([
+      { value: '-55 〜 -65 dBm', label: 'RSSI Target', desc: 'Wi-Fi 6/6Eで、セルの大きさを決めるRSSIの目標。要件と収容数に応じてこの範囲で選ぶ' },
+      { value: '-55 dBm', label: 'Cell Edge (High Perf.)', desc: '40MHz幅でMCS11を出し、ソフトローミングを支えるためのセル端の最低値' },
+      { value: '20 / 20–80 MHz', label: 'Channel Width', desc: '2.4GHzは20MHz、5GHzは20–80MHz（AirMatchに任せる）、6GHzは現場次第' }
+    ]), ['DFSチャネルは可能な限り使う、としている。']));
+    add('rf-body', sources(['arubaRf']));
+    add('rf-body', group('Meraki (Wireless VoIP)', kvRows([
+      { value: '-67 dBm', label: 'RSSI (both ways)', desc: 'APから端末・端末からAPの両方向で、対象エリア全域で-67 dBm以上' },
+      { value: '≥ 25 dB', label: 'SNR', desc: '音声用途では全エリアで25 dB以上' },
+      { value: '< 50%', label: 'Channel Utilization', desc: 'チャネル使用率' },
+      { value: '12 Mbps', label: 'Minimum Bitrate', desc: '音声ネットワークの最低ビットレートの推奨値' },
+      { value: '10 / 50 ms', label: 'Jitter', desc: '目標10 ms、最大50 ms（同ページがCiscoの推奨値として記載）' }
+    ]), ['音声には5GHzを推奨（Band selectionで「5 GHz band only」に設定）。']));
+    add('rf-body', sources(['merakiVoip']));
+    add('rf-body', group('SNR (Meraki)', kvRows([
+      { value: '≥ 25 dB', label: 'Voice', desc: '音声アプリを使うネットワークの推奨値' },
+      { value: '≥ 20 dB', label: 'Data', desc: 'データ通信用ネットワークの推奨値' }
+    ]), ['SNR = 受信信号（RSSI） − ノイズフロア。例：-65 dBm でもノイズフロアが -90 dBm なら 25 dB（良好）、-80 dBm なら 15 dB（不十分）。']));
+    add('rf-body', sources(['snr']));
+    add('rf-body', group('VoWLAN Design (Cisco)', kvRows([
+      { value: '-67 dBm', label: 'Cell Edge', desc: 'セル端の推奨値。端末はRSSIがこの値に達する前にローミングすべき' },
+      { value: '≤ -92 dBm', label: 'Noise Floor', desc: 'これを超えないことで SNR 25 dB を確保できる' },
+      { value: '< 50%', label: 'Channel Utilization', desc: 'チャネル使用率の全体の目安' },
+      { value: '< 20%', label: 'Retransmissions', desc: '再送率' },
+      { value: '< 1%', label: 'Packet Loss', desc: 'パケットロス率' },
+      { value: '< 100 ms', label: 'Jitter', desc: 'ジッター' },
+      { value: '≥ 20% / 15–20%', label: 'Cell Overlap', desc: '異なるチャネルのAP同士のセルの重なり（2.4GHz / 5GHz）' }
+    ]), ['音声（VoWLAN）を前提とした設計値。']));
+    add('rf-body', sources(['vowlan']));
+    add('rf-body', group('RSSI Scale (MetaGeek)', kvRows([
+      { value: '-30 dBm', label: 'Amazing', color: '--private-fg', desc: '実現できる最大値。APのすぐそばでのみ。実環境では一般的でも望ましくもない' },
+      { value: '-67 dBm', label: 'Very Good', color: '--private-fg', desc: 'VoIP/VoWi-Fi・動画ストリーミングなど、確実で遅延の少ない通信に必要な最低値' },
+      { value: '-70 dBm', label: 'Okay', color: '--accent', desc: 'メール・Webなど、確実なパケット送達に必要な最低値' },
+      { value: '-80 dBm', label: 'Not Good', color: '--warning', desc: '基本的な接続ができる最低値。パケット送達は不安定' },
+      { value: '-90 dBm', label: 'Unusable', color: '--error', desc: 'ノイズフロアに近い・埋もれる。ほぼ機能しない' }
+    ]), [
+      'MetaGeekはWi-Fi解析ツール（inSSIDer、Wi-Spy、Chanalyzer）のメーカーで、現在はOscium社のサイトで教材を公開している。設計ガイドではなく、測定値を読むときの体感の目安。',
+      '出典自身が「提案値であり、必要な値はネットワークの要件で変わる」としている。'
+    ]));
+    add('rf-body', sources(['rssi']));
+
+    // ----- Glossary -----
+    // [term, full name, standard/vendor tag, explanation, source key]
+    var GLOSSARY = [
+      ['Wi-Fi 7 (802.11be)', 'merakiW7', [
+        ['MLO', 'Multi-Link Operation', '802.11be', '複数の帯域・チャネル（リンク）を束ねて使う仕組み。対応機器をMLDと呼び、AP側はAP MLD、端末側はNon-AP MLD。'],
+        ['MLSR', 'Multi-Link Single Radio', 'MLO', '端末の無線は1つで、ある時点で使うリンクは1つだけ。'],
+        ['EMLSR', 'Enhanced Multi-Link Single Radio', 'MLO', '各帯域を1本ずつの無線チェーンで待ち受け、通信するリンクに切り替える。MLSR・EMLSRは省電力・低コストだが、スループットはMLMR-STRより低い。'],
+        ['MLMR / STR', 'Multi-Link Multi-Radio, Simultaneous Transmit and Receive', 'MLO', '複数の無線を持ち、リンクごとに非同期で同時に送信・受信できる方式。'],
+        ['NSTR', 'Non-Simultaneous Transmit and Receive (MLMR-nSTR)', 'MLO', '両リンクの送受信をそろえる（同期させる）方式。MerakiによればWi-Fi 7認証に含まれず、実装したベンダーはない。'],
+        ['320 MHz', 'Channel width', '802.11be', '最大チャネル幅が160 MHzから倍の320 MHzに。認証上はオプション。日本では6GHz帯のみ。'],
+        ['4K-QAM', '4096-QAM', '802.11be', '1サブキャリアあたり12ビットを送る変調。認証上はオプション。'],
+        ['MRU', 'Multiple Resource Unit', '802.11be', '1台の端末に複数のRU（下のOFDMA参照）を割り当てられる。認証上は必須。'],
+        ['Preamble Puncturing', '', '802.11be', '干渉を受けている一部の帯域に「穴を開け」て、残りのチャネル幅で通信する。認証上は必須。']
+      ]],
+      ['Wi-Fi 6 (802.11ax)', 'merakiW6', [
+        ['OFDMA', 'Orthogonal Frequency Division Multiple Access', '802.11ax', 'サブキャリアをグループ（RU：Resource Unit）に分け、複数の端末に割り当てて同時に通信する。'],
+        ['MU-MIMO', 'Multi-User MIMO', '802.11ax', '複数の端末へ空間ストリームで同時に送受信する。11axでは最大8クライアント・8ストリーム。下り（DL）と上り（UL）がある。'],
+        ['TWT', 'Target Wake Time', '802.11ax', '端末が「いつ・どれだけ」省電力モードに入るかをAPと取り決める。'],
+        ['BSS Coloring', '', '802.11ax', '物理層ヘッダーに6ビットの「色」を付け、近隣の別BSSの電波と見分けられるようにする。'],
+        ['1024-QAM', '', '802.11ax', 'MCS 10・11で使う変調。']
+      ]],
+      ['Roaming & Steering', null, [
+        ['802.11k', 'Neighbor Report', '802.11k', 'APが近隣APの情報を端末に渡し、次にどのAPへローミングすべきかを素早く判断できるようにする。', 'merakiK'],
+        ['802.11v', 'BSS Transition Management (BSS-TM)', '802.11v', '負荷などから判断した「移るべき最適なAP」を端末に知らせる。MerakiではMR 29.1以降は既定で有効。', 'merakiRoam'],
+        ['802.11r', 'Fast BSS Transition (FT)', '802.11r', '暗号鍵をネットワーク内の全APに持たせ、ローミング時の鍵交換を短縮する標準の高速ローミング。', 'merakiK'],
+        ['OKC', 'Opportunistic Key Caching', 'Non-standard', '標準規格外の高速ローミング技術（Merakiでは既定で有効）。', 'merakiRoam'],
+        ['PMKSA Caching', '', '', '以前に鍵交換したAPへ戻るときに、その鍵を再利用して再接続する（"fast roam back"とも呼ばれる）。', 'merakiRoam'],
+        ['Band Steering', '', 'Meraki ほか', '5GHz対応の端末を検出して5GHzへ誘導し、混みやすい2.4GHzを古い端末用に空ける。', 'merakiBand'],
+        ['ClientMatch', '', 'Aruba', 'デュアルバンド端末を、使えるときは5GHz・6GHzへ誘導するArubaの機能。', 'arubaRf'],
+        ['AirMatch', '', 'Aruba', 'ネットワーク全体のRFデータを定期的に分析し、APごとのチャネル・幅・出力などの設定変更を自動で導くArubaの機能。', 'arubaRf']
+      ]],
+      ['Security', 'merakiWpa3', [
+        ['WPA3-Personal / SAE', 'Simultaneous Authentication of Equals', 'WPA3', 'パスワード認証にSAEを使う。128ビット強度の暗号化。'],
+        ['WPA3-Enterprise 192-bit', '', 'WPA3', '802.1Xを使いつつ、192ビットのセキュリティで運用するモード。'],
+        ['Transition Mode', 'WPA2 + WPA3', 'WPA3', 'WPA2とWPA3を同じSSIDで併用する移行用モード。'],
+        ['OWE / Enhanced Open', 'Opportunistic Wireless Encryption', 'Wi-Fi', 'パスワードなしのオープンなSSIDでも通信を暗号化し、盗聴を防ぐ。'],
+        ['PMF / 802.11w', 'Protected Management Frames', '802.11w', '管理フレームを保護する。WPA3-Enterpriseでは必須。6GHz（Wi-Fi 6E）とWi-Fi 7でも必須。']
+      ]],
+      ['Radio & Regulatory', null, [
+        ['DFS', 'Dynamic Frequency Selection', '5GHz', 'レーダーを検知したら停止またはチャネルを変える機能。日本ではW53・W56のAPに搭載が義務で、運用開始前に60秒間レーダーがないことを確認する。', 'mic'],
+        ['CAC', 'Channel Availability Check', 'DFS', 'そのチャネルでレーダーが動いていないかを、使う前に聞き取って確認する期間。', 'cfr'],
+        ['TPC', 'Transmit Power Control', '5GHz', '送信電力を複数の段階で動的に切り替える機能。', 'cfr'],
+        ['PSC', 'Preferred Scanning Channel', '6GHz', '6GHzで端末が優先的にスキャンするチャネル（80 MHzごと：5・21・37・53・69・85…）。', 'merakiRrm'],
+        ['LPI / VLP', 'Low Power Indoor / Very Low Power', '6GHz', '日本の6GHzの電力区分。LPIは屋内専用（e.i.r.p. 200mW）、VLPは屋外でも可（25mW、上空は不可）。', 'mic'],
+        ['SP / AFC', 'Standard Power / Automated Frequency Coordination', '6GHz（米国）', '米国の6GHzで、AFCシステムが使ってよい周波数を決め、その管理下で高出力運用する区分。日本の6GHzにはこの区分はない（LPI・VLPのみ）。', 'fcc2051']
+      ]],
+      ['RADIUS / 802.1X', null, [
+        ['Peer / Authenticator / Auth Server', 'Supplicant・AP・RADIUS', 'RFC 3748', 'Peer（サプリカント）は認証を受ける端末、AuthenticatorはEAP認証を始める側（AP・スイッチ）、Backend Authentication Serverは認証サービスを提供する側（RADIUSサーバー）。', 'rfc3748'],
+        ['EAP', 'Extensible Authentication Protocol', 'RFC 3748', '認証方式を載せる枠組み。APがパススルーで動くとき、EAPサーバーはRADIUSサーバー側にあり、APは中継するだけ。', 'rfc3748'],
+        ['RADIUS', 'Remote Authentication Dial In User Service', 'UDP 1812', 'NAS（AP・WLC・スイッチなど）がRADIUSのクライアントとしてサーバーに認証を問い合わせる。NASとサーバー間は共有シークレットで認証し、シークレット自体はネットワークに流れない。', 'rfc2865'],
+        ['Access-Request / Accept / Reject / Challenge', '', 'RFC 2865', 'RADIUSのパケット種別。要求・許可・拒否、そしてサーバーが追加の応答を求めるChallenge。', 'rfc2865'],
+        ['RADIUS Accounting', '', 'UDP 1813', '利用状況の記録（アカウンティング）をRADIUSサーバーへ送る。', 'rfc2866'],
+        ['CoA / Disconnect', 'Change of Authorization', 'UDP 3799', '接続中のセッションの権限を変える（CoA）、またはセッションを切断する（Disconnect）よう、RADIUS側からNASへ送る。', 'rfc5176'],
+        ['Dynamic VLAN', 'RADIUS VLAN assignment', 'RFC 3580', 'Access-Acceptで Tunnel-Type=VLAN(13)、Tunnel-Medium-Type=802、Tunnel-Private-Group-ID=VLAN ID（1–4094）を返し、端末を所属VLANに割り当てる。', 'rfc3580'],
+        ['EAP-TLS', '', 'RFC 5216', '証明書による相互認証。サーバー証明書とクライアント証明書を使い、パスワードは使わない（RFC上、クライアント認証は「推奨（SHOULD）」で必須ではない）。', 'rfc5216'],
+        ['PEAP', 'Protected EAP', 'Microsoft', 'TLSトンネルの中でEAPを動かす方式。Windowsでは内側にEAP-MSCHAPv2かEAP-TLSを使える。', 'msEap'],
+        ['PEAP-MSCHAPv2', '', 'Microsoft', 'PEAPの内側でID・パスワード認証を行う。端末に証明書は不要で、必要なのはRADIUS（NPS）のサーバー証明書だけ。EAP-TLSより導入が簡単で安価。', 'msPeap'],
+        ['EAP-TTLS', 'Tunneled TLS', 'RFC 5281', 'TLSでサーバーを認証（または相互認証）してトンネルを作り、その中でPAP・CHAP・MS-CHAP・MS-CHAP-V2・EAPなどで認証する。', 'rfc5281'],
+        ['EAP-MSCHAPv2', '', 'Microsoft', 'ユーザー名とパスワードで認証するMSCHAPv2をEAPで包んだもの。PEAPの内側の方式として使う。', 'msEap'],
+        ['Server Certificate Validation', '', 'Microsoft', '端末がRADIUSのサーバー証明書を検証しないと、正しいサーバーと通信しているか確認できない。Windowsはサーバー証明書にServer Authentication EKUを要求する。', 'msEap'],
+        ['MAB', 'MAC Authentication Bypass', 'Cisco', 'MACアドレスを使ってRADIUSで認証する方式（Calling-Station-Id属性などで送る）。802.1Xと違い強い認証ではなく、正規機器のMACアドレスを偽装されると突破される。', 'ciscoMab']
+      ], eapTable],
+      ['Bridging & Mesh', null, [
+        ['WDS', 'Wireless Distribution System', 'Bridge', 'APどうしを無線でつないでネットワークを広げる機能。APをまたいでも端末のMACアドレスを保つ。', 'ciscoGloss'],
+        ['WDS（Cisco）', 'Wireless Domain Services', 'Cisco IOS', '同じ略語だが別物。端末のモビリティ向上やWLANの導入・管理を簡単にするCisco IOSの機能群。', 'ciscoWds'],
+        ['Mesh', 'Gateway AP / Repeater AP', 'Meraki', '有線接続されたゲートウェイAPと、無線（メッシュリンク）でつながるリピーターAPで1つのネットワークを作る。', 'merakiMesh']
+      ]]
+    ];
+    function eapTable() {
+      var m = el('div', 'card gl-cmp');
+      [['', 'Server Cert', 'Client Cert', 'Credential'],
+       ['EAP-TLS', '必要', '必要※', '証明書'],
+       ['PEAP-MSCHAPv2', '必要', '不要', 'ID・パスワード'],
+       ['EAP-TTLS', '必要', '任意', '内側の方式による']].forEach(function (r, i) {
+        r.forEach(function (c, j) { m.appendChild(el('div', i === 0 ? 'wf-mh' : j === 0 ? 'gl-cmp-name' : '', c)); });
+      });
+      var wrap = el('div', 'gl-cmp-wrap');
+      wrap.appendChild(m);
+      var n = el('div', 'wf-notes');
+      n.appendChild(el('div', '', '※RFC 5216ではクライアント認証は推奨（SHOULD）で、必須ではない。'));
+      n.appendChild(el('div', '', 'どの方式でも、端末側でサーバー証明書の検証を有効にしておかないと、正しいRADIUSサーバーか確認できない（Microsoft）。'));
+      wrap.appendChild(n);
+      return wrap;
+    }
+    var glBody = document.getElementById('gl-body');
+    var glRows = [];
+    GLOSSARY.forEach(function (sec) {
+      var card = el('div', 'card');
+      var keys = [];
+      sec[2].forEach(function (t) {
+        var r = el('div', 'rng-row');
+        var top = el('div', 'rng-top');
+        var main = el('span', 'rng-main', t[0]);
+        if (t[1]) main.appendChild(el('span', 'gl-full', t[1]));
+        top.appendChild(main);
+        if (t[2]) top.appendChild(el('span', 'wf-tag', t[2]));
+        r.appendChild(top);
+        r.appendChild(el('span', 'rng-sub', t[3]));
+        card.appendChild(r);
+        var k = t[4] || sec[1];
+        if (keys.indexOf(k) < 0) keys.push(k);
+        glRows.push({ row: r, text: (t[0] + ' ' + t[1] + ' ' + t[2] + ' ' + t[3]).toLowerCase() });
+      });
+      var g = group(sec[0], card);
+      if (sec[3]) g.insertBefore(sec[3](), card);
+      g.appendChild(sources(keys));
+      glBody.insertBefore(g, document.getElementById('gl-empty'));
+    });
+    var glSearch = document.getElementById('gl-search');
+    glSearch.addEventListener('input', function () {
+      var q = glSearch.value.normalize('NFKC').toLowerCase().trim();
+      var any = false;
+      glRows.forEach(function (it) { it.row.hidden = q !== '' && it.text.indexOf(q) < 0; if (!it.row.hidden) any = true; });
+      glBody.querySelectorAll('.group').forEach(function (g) {
+        g.hidden = !g.querySelector('.rng-row:not([hidden])');
+      });
+      document.getElementById('gl-empty').hidden = any;
+    });
   })();
 
   // ---------- Binary ----------
