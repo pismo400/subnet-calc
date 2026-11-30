@@ -3,7 +3,7 @@
 iPhoneのホーム画面に追加して使う、オフライン動作のサブネット計算Webアプリ。
 GitHub Pagesで公開し、データセンター内などの圏外でも使えることが最重要要件。
 
-- 現行バージョン: **v2.8**
+- 現行バージョン: **v2.12**
 - 公開: GitHub Pages(`main` ブランチ / root)。**Publicリポジトリ**
 - ビルド工程なし。依存ライブラリなし。すべて `index.html` 1ファイルに HTML/CSS/JS を記述
 
@@ -11,7 +11,7 @@ GitHub Pagesで公開し、データセンター内などの圏外でも使え�
 
 | ファイル | 役割 |
 |---|---|
-| `index.html` | アプリ本体(3タブ: Calculator / Reference / Binary) |
+| `index.html` | アプリ本体(4タブ: Calculator / Reference / Binary / Ranges) |
 | `sw.js` | Service Worker(オフラインキャッシュと更新制御) |
 | `manifest.json` | PWA設定 |
 | `icon-180.png` / `icon-192.png` / `icon-512.png` | アイコン |
@@ -64,6 +64,11 @@ GitHub Pagesで公開し、データセンター内などの圏外でも使え�
 
 ### Binary
 - 8ビットのボタン(重み 128〜1)、10進・16進・内訳表示、マスク値プリセット。最後の値を `localStorage` に保存。
+
+### Ranges(画面タイトル `IP Ranges`)
+- 一目で引ける早見表。上から Classful(A〜E: 範囲・先頭ビット・既定マスク)/ Private(RFC 1918)/ Multicast(RFC 5771 の主要ブロック)/ Well-Known Multicast(OSPF・VRRP・HSRP等)/ Special-Purpose。
+- Special-Purpose は Calculator のバッジ判定と同じ `BLOCKS` / `INFO` から生成する(表を二重管理しない)。ラベルのタップで日本語解説と出典を開閉。
+- タップでコピー: CIDR、マスク、範囲(`先頭-末尾`、半角ハイフン)、個別アドレス。
 
 ## iOS固有の回避策
 

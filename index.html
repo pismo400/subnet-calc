@@ -144,6 +144,19 @@
   .preset { min-width: 60px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--separator); background: transparent; color: var(--text-primary); font-size: 15px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
   .preset.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
 
+  /* IP Ranges */
+  .rng-row { padding: 10px 16px; border-bottom: 1px solid var(--separator); display: flex; flex-direction: column; gap: 2px; }
+  .rng-row:last-child { border-bottom: none; }
+  .rng-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .rng-main { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rng-side { font-size: 13px; color: var(--text-secondary); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rng-range { font-size: 15px; font-variant-numeric: tabular-nums; align-self: flex-start; }
+  .rng-sub { font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; line-height: 1.4; }
+  .rng-row .info-panel { margin-top: 6px; }
+  .rng-addr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 16px; border-bottom: 1px solid var(--separator); }
+  .rng-addr:last-child { border-bottom: none; }
+  .rng-addr .rng-main { font-size: 16px; }
+
   /* Tab bar + toast */
   .tabbar { flex-shrink: 0; display: flex; background: var(--tabbar-bg); border-top: 1.5px solid var(--tabbar-border); box-shadow: 0 -4px 12px var(--tabbar-shadow); padding: 6px 8px var(--tabbar-pad-bottom) 8px; position: relative; z-index: 1; }
   .tab-btn { flex: 1; background: none; border: none; padding: 0; min-height: 50px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -274,6 +287,41 @@
         <div class="app-version"></div>
       </div>
     </section>
+
+    <!-- ================= IP Ranges ================= -->
+    <section id="screen-ranges" class="screen" hidden>
+      <div class="status-spacer"></div>
+      <div class="header-row">
+        <h1 class="large-title">IP Ranges</h1>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
+      </div>
+      <div class="scroll">
+        <div class="group">
+          <div class="caption">Classful</div>
+          <div class="card" id="rng-class"></div>
+          <div class="helper">クラスは1993年のCIDR導入（RFC 1519）以降ルーティングでは使われていませんが、RIPv1など、クラス境界を前提とする動作の理解に必要です。0.0.0.0/8 と 127.0.0.0/8 はクラスAの範囲ですが特殊用途です。</div>
+        </div>
+        <div class="group">
+          <div class="caption">Private (RFC 1918)</div>
+          <div class="card" id="rng-private"></div>
+          <div class="helper">100.64.0.0/10（CGN共用アドレス）はRFC 1918のプライベートアドレスではありません（下のSpecial-Purposeを参照）。</div>
+        </div>
+        <div class="group">
+          <div class="caption">Multicast (RFC 5771)</div>
+          <div class="card" id="rng-mcast"></div>
+        </div>
+        <div class="group">
+          <div class="caption">Well-Known Multicast</div>
+          <div class="card" id="rng-mcast-addr"></div>
+        </div>
+        <div class="group">
+          <div class="caption">Special-Purpose</div>
+          <div class="card" id="rng-special"></div>
+        </div>
+        <div class="list-hint">Tap a CIDR, mask, range or address to copy it. Tap a label for details.</div>
+        <div class="app-version"></div>
+      </div>
+    </section>
   </div>
 
   <nav class="tabbar">
@@ -292,6 +340,11 @@
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2"><text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="700" font-family="-apple-system, sans-serif">01</text><rect x="3" y="4" width="18" height="16" rx="3"></rect></svg>
       <span class="tab-label">Binary</span></span>
     </button>
+    <button class="tab-btn" type="button" data-tab="ranges">
+      <span class="tab-inner">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+      <span class="tab-label">Ranges</span></span>
+    </button>
   </nav>
 </div>
 <div class="update-banner" id="update-banner" role="status" hidden>
@@ -303,7 +356,7 @@
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = 'v2.11';
+  var APP_VERSION = 'v2.12';
 
   // ---------- iOS standalone viewport workaround ----------
   // Measured on an iPhone home screen app (iOS 26): screen 402x874, innerHeight 812,
@@ -375,7 +428,7 @@
   }
 
   // ---------- Tabs ----------
-  var screens = { calc: 'screen-calc', list: 'screen-list', binary: 'screen-binary' };
+  var screens = { calc: 'screen-calc', list: 'screen-list', binary: 'screen-binary', ranges: 'screen-ranges' };
   function showTab(name) {
     if (!screens[name]) name = 'calc';
     Object.keys(screens).forEach(function (k) { document.getElementById(screens[k]).hidden = k !== name; });
@@ -683,6 +736,101 @@
         '</div>';
     }
     document.getElementById('list-rows').innerHTML = html;
+  })();
+
+  // ---------- IP Ranges ----------
+  (function buildRanges() {
+    function el(tag, cls, text, copy) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      if (copy) { e.setAttribute('data-copy', copy); e.classList.add('copyable'); }
+      return e;
+    }
+    function ip(s) { return ipToInt(s.split('.').map(Number)); }
+    function cidrRange(c) {
+      var p = c.split('/'), s = ip(p[0]);
+      return [s, s + Math.pow(2, 32 - Number(p[1])) - 1];
+    }
+    function row(main, mainCopy, side, start, end, sub) {
+      var r = el('div', 'rng-row');
+      var top = el('div', 'rng-top');
+      top.appendChild(el('span', 'rng-main', main, mainCopy));
+      if (side) top.appendChild(typeof side === 'string' ? el('span', 'rng-side', side) : side);
+      r.appendChild(top);
+      var single = start === end;
+      r.appendChild(el('span', 'rng-range',
+        single ? intToIp(start) : intToIp(start) + ' – ' + intToIp(end),
+        single ? intToIp(start) : intToIp(start) + '-' + intToIp(end)));
+      if (sub) r.appendChild(el('span', 'rng-sub', sub));
+      return r;
+    }
+
+    var classBox = document.getElementById('rng-class');
+    [['A', 0, 127, '0', 8], ['B', 128, 191, '10', 16], ['C', 192, 223, '110', 24],
+     ['D', 224, 239, '1110', 0, 'Multicast'], ['E', 240, 255, '1111', 0, 'Reserved']].forEach(function (c) {
+      var side = c[4] ? '/' + c[4] + '  ' + intToIp(prefixToMask(c[4])) : c[5];
+      classBox.appendChild(row('Class ' + c[0], null, side, (c[1] << 24) >>> 0, ((c[2] << 24) | 0xFFFFFF) >>> 0,
+        'Leading bits ' + c[3] + ' · 1st octet ' + c[1] + '–' + c[2]));
+    });
+
+    var privBox = document.getElementById('rng-private');
+    [['10.0.0.0/8', 'Class A × 1'], ['172.16.0.0/12', 'Class B × 16'], ['192.168.0.0/16', 'Class C × 256']].forEach(function (p) {
+      var r = cidrRange(p[0]);
+      var mask = intToIp(prefixToMask(Number(p[0].split('/')[1])));
+      privBox.appendChild(row(p[0], p[0], el('span', 'rng-side', mask, mask), r[0], r[1],
+        p[1] + ' · ' + (r[1] - r[0] + 1).toLocaleString('en-US') + ' addresses'));
+    });
+
+    var mcBox = document.getElementById('rng-mcast');
+    [['224.0.0.0/4', 'Class D', 'マルチキャスト全体'],
+     ['224.0.0.0/24', 'Local Network Control', 'OSPF・VRRPなどが使用。TTL=1でルーターを越えない'],
+     ['224.0.1.0/24', 'Internetwork Control', 'NTP（224.0.1.1）など、ルーターを越えて使う制御用'],
+     ['232.0.0.0/8', 'SSM', 'Source-Specific Multicast（RFC 4607）'],
+     ['233.0.0.0/8', 'GLOP', 'AS番号をもとに割り当てる範囲（RFC 3180）'],
+     ['239.0.0.0/8', 'Admin Scoped', '組織内専用（RFC 2365）。マルチキャストのプライベートアドレスに相当']].forEach(function (m) {
+      var r = cidrRange(m[0]);
+      mcBox.appendChild(row(m[0], m[0], m[1], r[0], r[1], m[2]));
+    });
+
+    var mcAddrBox = document.getElementById('rng-mcast-addr');
+    [['224.0.0.1', 'All Hosts'], ['224.0.0.2', 'All Routers / HSRPv1'], ['224.0.0.5', 'OSPF All Routers'],
+     ['224.0.0.6', 'OSPF DR / BDR'], ['224.0.0.9', 'RIPv2'], ['224.0.0.10', 'EIGRP'], ['224.0.0.13', 'PIMv2'],
+     ['224.0.0.18', 'VRRP'], ['224.0.0.22', 'IGMPv3'], ['224.0.0.102', 'HSRPv2 / GLBP'],
+     ['224.0.0.251', 'mDNS'], ['224.0.0.252', 'LLMNR'], ['224.0.1.1', 'NTP']].forEach(function (a) {
+      var r = el('div', 'rng-addr');
+      r.appendChild(el('span', 'rng-main', a[0], a[0]));
+      r.appendChild(el('span', 'rng-side', a[1]));
+      mcAddrBox.appendChild(r);
+    });
+
+    var spBox = document.getElementById('rng-special');
+    BLOCKS.filter(function (b) { return b.kind === 'special' && b.label !== 'MULTICAST'; })
+      .sort(function (a, b) { return a.start - b.start; })
+      .forEach(function (b) {
+        var info = INFO[b.label];
+        var btn = el('button', 'badge kind-special', b.label);
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', 'false');
+        var r = row(b.cidr, b.cidr, btn, b.start, b.end);
+        var panel = el('div', 'info-panel kind-special');
+        panel.hidden = true;
+        panel.appendChild(el('div', 'info-body', info[0]));
+        var src = el('div', 'info-source');
+        src.appendChild(el('span', '', '出典: ' + info[1]));
+        info[2].forEach(function (lk) {
+          var a = el('a', '', lk.label);
+          a.href = lk.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          src.appendChild(a);
+        });
+        panel.appendChild(src);
+        r.appendChild(panel);
+        btn.addEventListener('click', function () {
+          panel.hidden = !panel.hidden;
+          btn.setAttribute('aria-expanded', String(!panel.hidden));
+        });
+        spBox.appendChild(r);
+      });
   })();
 
   // ---------- Binary ----------
